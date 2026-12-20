@@ -1114,7 +1114,6 @@ document.getElementById('vrSplitBtn').onclick = function() {
     sync();
   }
 };
-</script>
 vrButton.addEventListener('click', async () => {
   // 1. Toggle your split-screen state FIRST so UI updates even if fullscreen fails
   isVRMode = !isVRMode;
@@ -1132,5 +1131,8 @@ vrButton.addEventListener('click', async () => {
     console.log('Fullscreen/orientation lock not supported on this browser:', err);
   }
 });
+</script>
+
+
 
 
