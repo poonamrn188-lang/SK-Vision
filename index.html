@@ -1130,8 +1130,76 @@ vrButton.addEventListener('click', async () => {
   } catch (err) {
     console.log('Fullscreen/orientation lock not supported on this browser:', err);
   }
+});<button id="vrSplitBtn" style="position:fixed;bottom:14px;right:14px;z-index:99999;padding:10px 14px;background:#00e5ff;color:#000;font-weight:bold;border:none;border-radius:8px;cursor:pointer;">
+  2-Eye VR
+</button>
+
+<script>
+const vrButton = document.getElementById('vrSplitBtn');
+let isVRMode = false;
+
+vrButton.addEventListener('click', async () => {
+  // 1. If VR mode is already active, turn it off and reset the layout
+  if (isVRMode) {
+    isVRMode = false;
+    document.body.classList.remove('vr-mode');
+    document.body.style.width = '';
+    document.body.style.overflow = '';
+    
+    const existingClone = document.getElementById('vrClone');
+    if (existingClone) existingClone.remove();
+    
+    if (document.fullscreenElement && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch (e) {}
+    }
+    vrButton.textContent = '2-Eye VR';
+    return;
+  }
+
+  // 2. Activate 2-Eye VR split-screen mode
+  isVRMode = true;
+  document.body.classList.add('vr-mode');
+  vrButton.textContent = 'Exit VR';
+
+  document.body.style.width = '50vw';
+  document.body.style.overflow = 'hidden';
+
+  const c = document.querySelector('canvas');
+  if (c && !document.getElementById('vrClone')) {
+    const clone = document.createElement('canvas');
+    clone.id = 'vrClone';
+    clone.style.cssText = 'position:fixed;top:0;left:50vw;width:50vw;height:100vh;pointer-events:none;z-index:9998;';
+    document.body.appendChild(clone);
+    const ctx = clone.getContext('2d');
+
+    function sync() {
+      if (!isVRMode) return; // Stop syncing when VR mode exits
+      clone.width = c.width;
+      clone.height = c.height;
+      ctx.drawImage(c, 0, 0);
+      requestAnimationFrame(sync);
+    }
+    sync();
+  }
+
+  // 3. Safely attempt fullscreen and landscape orientation lock (ignored if unsupported, e.g., iPhone Safari)
+  try {
+    if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape');
+    }
+  } catch (err) {
+    console.log('Fullscreen/orientation lock not supported on this browser:', err);
+     </script>
+  }
+
 });
-</script>
+
+
+
+
 
 
 
