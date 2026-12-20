@@ -1071,3 +1071,48 @@ $('#go').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+<button id="vrSplitBtn" style="position:fixed;bottom:14px;right:14px;z-index:99999;padding:10px 14px;background:#00e5ff;color:#000;font-weight:bold;border:none;border-radius:8px;">2-Eye VR</button>
+<script>
+document.getElementById('vrSplitBtn').onclick = function() {
+  if (document.getElementById('vrClone')) { location.reload(); return; }
+  document.body.style.width = '50vw';
+  document.body.style.overflow = 'hidden';
+  const c = document.querySelector('canvas');
+  if (c) {
+    const clone = document.createElement('canvas');
+    clone.id = 'vrClone';
+    clone.style.cssText = 'position:fixed;top:0;left:50vw;width:50vw;height:100vh;pointer-events:none;z-index:9998;';
+    document.body.appendChild(clone);
+    const ctx = clone.getContext('2d');
+    function sync() {
+      clone.width = c.width; clone.height = c.height;
+      ctx.drawImage(c, 0, 0);
+      requestAnimationFrame(sync);
+    }
+    sync();
+  }
+};
+</script>
+<button id="vrSplitBtn" style="position:fixed;bottom:14px;right:14px;z-index:99999;padding:10px 14px;background:#00e5ff;color:#000;font-weight:bold;border:none;border-radius:8px;">2-Eye VR</button>
+<script>
+document.getElementById('vrSplitBtn').onclick = function() {
+  if (document.getElementById('vrClone')) { location.reload(); return; }
+  document.body.style.width = '50vw';
+  document.body.style.overflow = 'hidden';
+  const c = document.querySelector('canvas');
+  if (c) {
+    const clone = document.createElement('canvas');
+    clone.id = 'vrClone';
+    clone.style.cssText = 'position:fixed;top:0;left:50vw;width:50vw;height:100vh;pointer-events:none;z-index:9998;';
+    document.body.appendChild(clone);
+    const ctx = clone.getContext('2d');
+    function sync() {
+      clone.width = c.width; clone.height = c.height;
+      ctx.drawImage(c, 0, 0);
+      requestAnimationFrame(sync);
+    }
+    sync();
+  }
+};
+</script>
+
