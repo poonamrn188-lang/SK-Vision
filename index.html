@@ -1115,4 +1115,22 @@ document.getElementById('vrSplitBtn').onclick = function() {
   }
 };
 </script>
+vrButton.addEventListener('click', async () => {
+  // 1. Toggle your split-screen state FIRST so UI updates even if fullscreen fails
+  isVRMode = !isVRMode;
+  document.body.classList.toggle('vr-mode', isVRMode);
+
+  // 2. Safely attempt fullscreen/orientation lock (ignored on iPhone Safari)
+  try {
+    if (isVRMode && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    }
+    if (isVRMode && screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape');
+    }
+  } catch (err) {
+    console.log('Fullscreen/orientation lock not supported on this browser:', err);
+  }
+});
+
 
